@@ -68,6 +68,18 @@ def blog(db: Any) -> Blog:
 class TestHtmxModalFormMixin:
     """Tests for the HtmxModalFormMixin functionality."""
 
+    def test_get_renders_a_modal_the_script_can_find(
+        self, request_factory: RequestFactory
+    ) -> None:
+        """The script finds the modal by its marker, so no HX-Trigger is sent."""
+        request = request_factory.get("/mock-url")
+        response = MockCreateModalView.as_view()(request)
+        response.render()
+
+        assert "data-htmx-modal-form" in response.content.decode()
+        assert "HX-Trigger" not in response.headers
+        assert "HX-Trigger-After-Swap" not in response.headers
+
     def test_get_modal_title_default(self, request_factory: RequestFactory) -> None:
         """Test default modal title generation."""
         view = MockCreateModalView()
@@ -192,7 +204,8 @@ class TestHtmxModalUpdateView:
         # Verify response type and headers
         assert response.status_code == 200
         assert "blog-" in response.content.decode()
-        assert "modal:close" in response.headers.get("HX-Trigger-After-Swap", "")
+        assert "modal:close" in response.headers.get("HX-Trigger", "")
+        assert "HX-Trigger-After-Swap" not in response.headers
 
         # Verify object was updated
         blog.refresh_from_db()

@@ -53,6 +53,7 @@ A Django package that provides class-based views for handling forms in Bootstrap
 - Python 3.8+
 - Django 4.2+
 - django-htmx
+- htmx 2 or 4. On htmx 4, attributes are no longer inherited by default, so a CSRF header set on `<body>` needs `hx-headers:inherited`.
 - Bootstrap 5
 - django-crispy-forms
 
@@ -179,8 +180,8 @@ Debug mode is automatically enabled when `settings.DEBUG = True`. It provides he
 The package orchestrates a series of interactions between Django, HTMX, and Bootstrap:
 
 1. When you click an edit button, HTMX makes a GET request to your view
-2. The view returns a Bootstrap modal containing your form and triggers the `modal:show` event
-3. The included JavaScript initializes and displays the modal
+2. The view returns a Bootstrap modal containing your form
+3. Once HTMX has swapped it in, the included JavaScript displays the modal and fires the `modal:show` event
 4. When submitting the form:
    - If there are validation errors, the view replaces the form content with the errors
    - On success:
