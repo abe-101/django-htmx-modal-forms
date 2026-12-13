@@ -9,6 +9,18 @@ from typing import Any
 from sphinx.application import Sphinx
 from sphinx.ext import apidoc
 
+# Sphinx 9's autodoc fails on the unconfigured django.conf.settings that the
+# template tags import. Read the Docs installs only the docs group, without
+# Django, and autodoc skips the modules there instead.
+try:
+    import django
+    from django.conf import settings
+except ImportError:
+    pass
+else:
+    settings.configure()
+    django.setup()
+
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 

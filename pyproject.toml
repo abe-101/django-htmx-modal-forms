@@ -19,12 +19,14 @@ classifiers = [
   "Operating System :: OS Independent",
   "Framework :: Django",
   "Framework :: Django :: 4.2",
-  "Framework :: Django :: 5.0",
-  "Framework :: Django :: 5.1",
+  "Framework :: Django :: 5.2",
+  "Framework :: Django :: 6.0",
+  "Framework :: Django :: 6.1",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Software Development :: Libraries",
 ]
 
@@ -41,15 +43,15 @@ urls.repository = "https://github.com/abe-101/django-htmx-modal-forms"
 
 [dependency-groups]
 dev = [
-  "pytest>=8,<9",
-  "pytest-cov>=6,<7",
-  "pytest-django>=4.5,<5",
+  "pytest>=9,<10",
+  "pytest-cov>=7,<8",
+  "pytest-django>=4.14,<5",
 ]
 docs = [
   "furo>=2023.5.20; python_version>='3.11'",
   "myst-parser>=0.16; python_version>='3.11'",
   "sphinx>=4; python_version>='3.11'",
-  "sphinx-autobuild>=2024,<2025; python_version>='3.11'",
+  "sphinx-autobuild>=2025; python_version>='3.11'",
 ]
 
 [tool.ruff]
@@ -135,6 +137,7 @@ module = "docs.*"
 ignore_errors = true
 
 [tool.semantic_release]
+allow_zero_version = true
 version_toml = [ "pyproject.toml:project.version" ]
 version_variables = [
   "src/django_htmx_modal_forms/__init__.py:__version__",
