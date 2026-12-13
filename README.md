@@ -105,6 +105,7 @@ INSTALLED_APPS = [
 ```python
 from django_htmx_modal_forms import HtmxModalUpdateView
 
+
 class PersonUpdateView(HtmxModalUpdateView):
     model = Person
     form_class = PersonForm
@@ -115,7 +116,7 @@ class PersonUpdateView(HtmxModalUpdateView):
 2. Add the URL pattern:
 
 ```python
-path("persons/<int:pk>/edit/", PersonUpdateView.as_view(), name="person_update"),
+path("persons/<int:pk>/edit/", PersonUpdateView.as_view(), name="person_update")
 ```
 
 3. Create your detail template (`_person_card.html`):

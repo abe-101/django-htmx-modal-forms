@@ -12,14 +12,16 @@ Assuming that you've followed the {ref}`installations steps <installation>`, you
 from django.db import models
 from django import forms
 
+
 class Person(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()
 
+
 class PersonForm(forms.ModelForm):
     class Meta:
         model = Person
-        fields = ['name', 'email']
+        fields = ["name", "email"]
 ```
 
 2. Create a view using one of the provided classes:
@@ -27,11 +29,13 @@ class PersonForm(forms.ModelForm):
 ```python
 from django_htmx_modal_forms import HtmxModalCreateView, HtmxModalUpdateView
 
+
 class PersonCreateView(HtmxModalCreateView):
     model = Person
     form_class = PersonForm
     detail_template_name = "persons/_person_card.html"
     modal_title = "Add New Person"
+
 
 class PersonUpdateView(HtmxModalUpdateView):
     model = Person
@@ -57,8 +61,8 @@ class PersonUpdateView(HtmxModalUpdateView):
 from django.urls import path
 
 urlpatterns = [
-    path('person/new/', PersonCreateView.as_view(), name='person-create'),
-    path('person/<int:pk>/edit/', PersonUpdateView.as_view(), name='person-edit'),
+    path("person/new/", PersonCreateView.as_view(), name="person-create"),
+    path("person/<int:pk>/edit/", PersonUpdateView.as_view(), name="person-edit"),
 ]
 ```
 
@@ -93,15 +97,17 @@ The modal views support several customization options:
 ```python
 class PersonCreateView(HtmxModalCreateView):
     # Required settings
-    model = Person                                    # Your Django model
-    form_class = PersonForm                          # Your ModelForm class
-    detail_template_name = "persons/_person_card.html"  # Template for rendering single item
+    model = Person  # Your Django model
+    form_class = PersonForm  # Your ModelForm class
+    detail_template_name = (
+        "persons/_person_card.html"  # Template for rendering single item
+    )
 
     # Optional settings
-    modal_title = "Add New Person"                   # Title shown in modal header
-    modal_size = "lg"                                # Modal size: "sm", "lg", or "xl"
-    form_template_name = "custom_form.html"          # Custom form template
-    modal_template_name = "custom_modal.html"        # Custom modal template
+    modal_title = "Add New Person"  # Title shown in modal header
+    modal_size = "lg"  # Modal size: "sm", "lg", or "xl"
+    form_template_name = "custom_form.html"  # Custom form template
+    modal_template_name = "custom_modal.html"  # Custom modal template
 ```
 
 ## Form Templates
@@ -136,6 +142,7 @@ class BasicInfoUpdateView(HtmxModalUpdateView):
     form_class = BasicInfoForm
     detail_template_name = "persons/_basic_info.html"
     element_id_prefix = "basic-"  # Results in "basic-person-1"
+
 
 class ContactUpdateView(HtmxModalUpdateView):
     model = Person
