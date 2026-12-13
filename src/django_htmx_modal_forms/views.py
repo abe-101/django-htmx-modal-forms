@@ -1,10 +1,9 @@
 """Django HTMX Modal Forms - Class-based views for HTMX-powered Bootstrap modals."""
 
-from typing import Any, Optional
+from typing import Any
 
 from django.forms import BaseForm
 from django.http import HttpResponse
-from django.http.request import HttpRequest
 from django.shortcuts import render
 from django.views.generic.base import View
 from django.views.generic.edit import CreateView, UpdateView
@@ -34,14 +33,9 @@ class HtmxModalFormMixin(View):
     template_name = "htmx_modal_forms/_modal_form.html"
     form_template_name = "htmx_modal_forms/_form_content.html"
     modal_size: str = "lg"
-    modal_title: Optional[str] = None
-    element_id_prefix: Optional[str] = None
-    element_id_suffix: Optional[str] = None
-
-    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
-        """Handle GET requests and trigger modal show."""
-        response = super().get(request, *args, **kwargs)
-        return trigger_client_event(response, "modal:show", after="swap")
+    modal_title: str | None = None
+    element_id_prefix: str | None = None
+    element_id_suffix: str | None = None
 
     def get_modal_title(self) -> str:
         """
@@ -121,7 +115,7 @@ class HtmxModalUpdateView(HtmxModalFormMixin, UpdateView):
 
     """
 
-    detail_template_name: Optional[str] = None
+    detail_template_name: str | None = None
 
     def get_detail_template_name(self) -> str:
         """
@@ -153,5 +147,6 @@ class HtmxModalUpdateView(HtmxModalFormMixin, UpdateView):
             """
         )
 
-        # Trigger modal close
-        return trigger_client_event(response, "modal:close", after="swap")
+        # A plain HX-Trigger works on htmx 2 and 4: htmx 4 dropped the
+        # after-swap variant, and closing does not depend on the swap.
+        return trigger_client_event(response, "modal:close")

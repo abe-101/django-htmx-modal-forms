@@ -38,25 +38,30 @@
     return [modalEl, bsModal];
   };
 
-  // Show modal event handler
-  document.addEventListener("modal:show", () => {
-    log("modal:show event triggered");
+  // Show a modal once htmx has swapped it into the page
+  const showNewModal = (elt) => {
+    if (
+      !(elt instanceof Element) ||
+      !elt.matches("[data-htmx-modal-form]") ||
+      elt.dataset.htmxModalFormShown
+    ) {
+      return;
+    }
+    elt.dataset.htmxModalFormShown = "true";
+    log("New modal swapped in");
+
     // Find any existing modals and remove them
     const existingModal = document.getElementById(MODAL_ID);
-    if (existingModal) {
+    if (existingModal && existingModal !== elt) {
       log("Removing existing modal");
       existingModal.remove();
     }
-
-    // Update new modal's ID
-    const newModal = document.querySelector(".modal.htmx-added");
-    if (newModal) {
-      newModal.id = MODAL_ID;
-    }
+    elt.id = MODAL_ID;
 
     const [modalEl, bsModal] = getModal();
     if (modalEl && bsModal) {
       log("Showing modal");
+      modalEl.dispatchEvent(new CustomEvent("modal:show", { bubbles: true }));
       bsModal.show();
 
       modalEl.addEventListener(
@@ -70,7 +75,13 @@
     } else {
       error("Could not show modal - missing element or bootstrap instance");
     }
-  });
+  };
+
+  // htmx 2 fires htmx:load and htmx 4 fires htmx:after:process on each
+  // element it swaps in, after the swap.
+  for (const name of ["htmx:load", "htmx:after:process"]) {
+    document.addEventListener(name, (event) => showNewModal(event.target));
+  }
 
   // Close modal event handler
   document.addEventListener("modal:close", () => {
