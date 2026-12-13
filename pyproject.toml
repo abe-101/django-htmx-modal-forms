@@ -41,15 +41,15 @@ urls.repository = "https://github.com/abe-101/django-htmx-modal-forms"
 
 [dependency-groups]
 dev = [
-  "pytest>=8,<9",
-  "pytest-cov>=6,<7",
-  "pytest-django>=4.5,<5",
+  "pytest>=9,<10",
+  "pytest-cov>=7,<8",
+  "pytest-django>=4.14,<5",
 ]
 docs = [
   "furo>=2023.5.20; python_version>='3.11'",
   "myst-parser>=0.16; python_version>='3.11'",
   "sphinx>=4; python_version>='3.11'",
-  "sphinx-autobuild>=2024,<2025; python_version>='3.11'",
+  "sphinx-autobuild>=2025; python_version>='3.11'",
 ]
 
 [tool.ruff]
