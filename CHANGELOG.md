@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.0 (2026-12-13)
+
+### Build system
+
+- Drop python 3.9 ([`858fce5`](https://github.com/abe-101/django-htmx-modal-forms/commit/858fce50757d0df286d4c52e288daec777a036db))
+
+### Features
+
+- Support htmx 4 ([`c806d2d`](https://github.com/abe-101/django-htmx-modal-forms/commit/c806d2d903c6ba3e60053992f4d6ff178c93a592))
+
 ## v0.4.0 (2025-04-11)
 
 ### Features
