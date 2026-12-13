@@ -137,6 +137,7 @@ module = "docs.*"
 ignore_errors = true
 
 [tool.semantic_release]
+allow_zero_version = true
 version_toml = [ "pyproject.toml:project.version" ]
 version_variables = [
   "src/django_htmx_modal_forms/__init__.py:__version__",
