@@ -50,7 +50,7 @@ A Django package that provides class-based views for handling forms in Bootstrap
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.10+
 - Django 4.2+
 - django-htmx
 - htmx 2 or 4. On htmx 4, attributes are no longer inherited by default, so a CSRF header set on `<body>` needs `hx-headers:inherited`.
